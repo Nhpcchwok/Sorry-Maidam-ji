@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>A Special Note For You</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #1f0a1d 0%, #3d1232 45%, #6b1d45 100%);
+      color: #fff;
+    }
+
+    .glow-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(70px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.55;
+    }
+
+    .orb-1 {
+      width: 240px;
+      height: 240px;
+      background: #ff4d8d;
+      top: -60px;
+      left: -50px;
+      animation: floatOrb 7s ease-in-out infinite alternate;
+    }
+
+    .orb-2 {
+      width: 280px;
+      height: 280px;
+      background: #ff9ebb;
+      bottom: -80px;
+      right: -60px;
+      animation: floatOrb 9s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes floatOrb {
+      0% {
+        transform: translate(0, 0) scale(1);
+      }
+      100% {
+        transform: translate(25px, -20px) scale(1.12);
+      }
+    }
+
+    /* Intro Screen */
+    #intro-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      background: rgba(20, 6, 18, 0.72);
+      backdrop-filter: blur(10px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    #intro-screen.hide {
+      opacity: 0;
+      transform: scale(1.06);
+      pointer-events: none;
+    }
+
+    .heart-trigger {
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      background: linear-gradient(145deg, #ff4d8d, #d81b60);
+      box-shadow: 0 12px 35px rgba(255, 77, 141, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      animation: pulseBeat 1.6s infinite ease-in-out;
+      margin-bottom: 18px;
+    }
+
+    @keyframes pulseBeat {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.08);
+      }
+    }
+
+    .heart-trigger svg {
+      width: 42px;
+      height: 42px;
+      fill: #fff;
+    }
+
+    .intro-title {
+      font-family: 'Caveat', cursive;
+      font-size: 2.3rem;
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    .intro-sub {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    /* Main Card Stage */
+    .stage {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .glass-card {
+      width: 100%;
+      max-width: 400px;
+      min-height: 430px;
+      max-height: 82vh;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 28px;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      padding: 28px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+    }
+
+    .step-badge {
+      align-self: flex-start;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffd1e1;
+      margin-bottom: 18px;
+    }
+
+    .emoji-hero {
+      font-size: 3.2rem;
+      text-align: center;
+      margin: 6px 0 14px;
+      animation: gentleBounce 2.6s ease-in-out infinite;
+    }
+
+    @keyframes gentleBounce {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-7px);
+      }
+    }
+
+    .handwritten {
+      font-family: 'Caveat', cursive;
+      font-size: 2rem;
+      color: #ff9ec4;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .message-text {
+      font-size: 0.98rem;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.95);
+      text-align: center;
+    }
+
+    .message-text strong {
+      color: #ffd6e6;
+      font-weight: 600;
+    }
+
+    .slide-panel {
+      display: none;
+      animation: fadeSlideIn 0.45s ease;
+    }
+
+    .slide-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Dots + Controls */
+    .card-footer {
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.3);
+      transition: all 0.25s ease;
+    }
+
+    .dot.active {
+      width: 22px;
+      border-radius: 999px;
+      background: #ff6ea1;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    button.nav-btn {
+      flex: 1;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 14px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.2s ease, background 0.2s ease;
+    }
+
+    button.nav-btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-prev {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+    }
+
+    .btn-prev:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .btn-next {
+      background: linear-gradient(135deg, #ff4d8d, #e91e63);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(233, 30, 99, 0.35);
+    }
+
+    /* Floating Sparkles */
+    .sparkle {
+      position: fixed;
+      top: -24px;
+      pointer-events: none;
+      z-index: 15;
+      font-size: 18px;
+      animation: fallDown linear forwards;
+    }
+
+    @keyframes fallDown {
+      0% {
+        transform: translateY(-20px) rotate(0deg);
+        opacity: 0.95;
+      }
+      100% {
+        transform: translateY(105vh) rotate(260deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="glow-orb orb-1"></div>
+  <div class="glow-orb orb-2"></div>
+
+  <!-- Tap to Open Overlay -->
+  <div id="intro-screen">
+    <button class="heart-trigger" id="openBtn" aria-label="Open message">
+      <svg viewBox="0 0 24 24">
+        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+      </svg>
+    </button>
+    <div class="intro-title">Ek chhota sa note...</div>
+    <p class="intro-sub">Heart par tap karo</p>
+  </div>
+
+  <!-- Main Card -->
+  <main class="stage">
+    <section class="glass-card" id="card">
+      <div>
+        <div class="step-badge" id="stepLabel">Page 1 of 3</div>
+
+        <div class="slide-panel active" data-slide="0">
+          <div class="emoji-hero">🌸</div>
+          <div class="handwritten">Hey...</div>
+          <p class="message-text">
+            Agar kabhi meri kisi baat se bura laga ho to <strong>dil se sorry</strong>. Tumhari smile mere liye sabse zaroori hai.
+          </p>
+        </div>
+
+        <div class="slide-panel" data-slide="1">
+          <div class="emoji-hero">✨</div>
+          <div class="handwritten">Sach kahun to...</div>
+          <p class="message-text">
+            Past kya tha woh chhodo, main bas chahta hoon ki hamara aane wala har din <strong>aur pyaara aur khushnuma</strong> ho.
+          </p>
+        </div>
+
+        <div class="slide-panel" data-slide="2">
+          <div class="emoji-hero">🫶</div>
+          <div class="handwritten">Always Yours</div>
+          <p class="message-text">
+            Har mood, har khushi, aur har chhoti-badi baat mein <strong>tumhare saath hoon</strong>. Bas aise hi muskurate rehna!
+          </p>
+        </div>
+      </div>
+
+      <div class="card-footer">
+        <div class="dots" id="dots">
+          <span class="dot active"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+        </div>
+        <div class="btn-row">
+          <button class="nav-btn btn-prev" id="prevBtn" disabled>Back</button>
+          <button class="nav-btn btn-next" id="nextBtn">Next</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const introScreen = document.getElementById("intro-screen");
+    const openBtn = document.getElementById("openBtn");
+    const slides = Array.from(document.querySelectorAll(".slide-panel"));
+    const dots = Array.from(document.querySelectorAll(".dot"));
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const stepLabel = document.getElementById("stepLabel");
+    const card = document.getElementById("card");
+
+    let currentIndex = 0;
+    let touchStartX = 0;
+    let sparkleTimer = null;
+
+    function renderSlide(index) {
+      currentIndex = Math.max(0, Math.min(index, slides.length - 1));
+
+      slides.forEach((panel, idx) => {
+        panel.classList.toggle("active", idx === currentIndex);
+      });
+
+      dots.forEach((dot, idx) => {
+        dot.classList.toggle("active", idx === currentIndex);
+      });
+
+      stepLabel.textContent = `Page ${currentIndex + 1} of ${slides.length}`;
+      prevBtn.disabled = currentIndex === 0;
+      nextBtn.textContent = currentIndex === slides.length - 1 ? "Send Love" : "Next";
+    }
+
+    function spawnSparkle(symbols = ["💗", "✨", "🌸", "💖"]) {
+      const el = document.createElement("div");
+      el.className = "sparkle";
+      el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+      el.style.left = Math.random() * 94 + "vw";
+      el.style.animationDuration = (Math.random() * 2 + 2.5) + "s";
+      document.body.appendChild(el);
+
+      setTimeout(() => el.remove(), 5000);
+    }
+
+    openBtn.addEventListener("click", () => {
+      introScreen.classList.add("hide");
+      for (let i = 0; i < 12; i++) {
+        setTimeout(() => spawnSparkle(), i * 90);
+      }
+      if (!sparkleTimer) {
+        sparkleTimer = setInterval(() => spawnSparkle(), 650);
+      }
+    });
+
+    prevBtn.addEventListener("click", () => {
+      if (currentIndex > 0) {
+        renderSlide(currentIndex - 1);
+      }
+    });
+
+    nextBtn.addEventListener("click", () => {
+      if (currentIndex < slides.length - 1) {
+        renderSlide(currentIndex + 1);
+      } else {
+        for (let i = 0; i < 22; i++) {
+          setTimeout(() => spawnSparkle(["💖", "💘", "🌹", "✨", "🥰"]), i * 65);
+        }
+        nextBtn.textContent = "Love Sent! 💗";
+      }
+    });
+
+    // Mobile swipe support
+    card.addEventListener("touchstart", (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    card.addEventListener("touchend", (e) => {
+      const touchEndX = e.changedTouches[0].screenX;
+      const diff = touchStartX - touchEndX;
+      if (diff > 45 && currentIndex < slides.length - 1) {
+        renderSlide(currentIndex + 1);
+      } else if (diff < -45 && currentIndex > 0) {
+        renderSlide(currentIndex - 1);
+      }
+    }, { passive: true });
+
+    renderSlide(0);
+  </script>
+</body>
+
+</html>
